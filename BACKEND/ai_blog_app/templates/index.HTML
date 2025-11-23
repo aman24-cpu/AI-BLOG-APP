@@ -1,0 +1,293 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Blog Generator - Transform YouTube Videos into Blogs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    
+    <style>
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .loader {
+            border: 4px solid #f3f4f6;
+            border-top: 4px solid #2563eb;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen font-sans antialiased">
+    
+    
+    <nav class="bg-white shadow-sm border-b border-gray-200">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                
+                <a href="/" class="text-2xl font-bold text-blue-600 hover:text-blue-700 transition">
+                    AI Blog Generator
+                </a>
+                
+                
+                <div class="flex items-center space-x-8">
+                    {% if user.is_authenticated %}
+                        
+                        <div class="hidden md:flex items-center space-x-6">
+                            <a href="/" class="text-blue-600 font-semibold flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                                </svg>
+                                Home
+                            </a>
+                            <a href="/blog-list" class="text-gray-600 hover:text-blue-600 transition font-medium flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                                </svg>
+                                My Blogs
+                            </a>
+                        </div>
+                        
+                        
+                        <div class="flex items-center space-x-4">
+                            
+                            <div class="hidden md:flex items-center gap-2 px-3 py-1.5 bg-gray-100 rounded-lg">
+                                <svg class="w-5 h-5 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                                </svg>
+                                <span class="text-sm font-medium text-gray-700">{{ user.username }}</span>
+                            </div>
+                            
+                            
+                            <a href="/logout/" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg transition font-medium flex items-center gap-2 shadow-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                                </svg>
+                                Logout
+                            </a>
+                        </div>
+                    {% else %}
+                        <div class="flex items-center space-x-4">
+                            <a href="/login/" class="text-gray-600 hover:text-blue-600 transition font-medium px-4 py-2 rounded-lg hover:bg-gray-50">
+                                Login
+                            </a>
+                            <a href="/signup/" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg transition font-medium shadow-sm">
+                                Sign Up
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    
+    <div class="container mx-auto px-4 py-12">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                Transform YouTube Videos into <span class="text-blue-600">Professional Blogs</span>
+            </h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                Powered by AI, our platform converts any YouTube video into high-quality, engaging blog articles in seconds.
+            </p>
+        </div>
+
+        
+        <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl p-8 md:p-10">
+            
+            
+            <div class="mb-8">
+                <label for="Youtubelink" class="block text-lg font-semibold text-gray-800 mb-3">
+                    Enter YouTube Video URL
+                </label>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <input 
+                        id="Youtubelink" 
+                        type="url" 
+                        placeholder="https://www.youtube.com/watch?v=..." 
+                        class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition outline-none"
+                    >
+                    <button 
+                        id="generateBlogButton" 
+                        class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3 rounded-lg transition duration-200 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 whitespace-nowrap"
+                    >
+                        Generate Blog
+                    </button>
+                </div>
+                <p class="text-sm text-gray-500 mt-2">
+                    📹 Paste any YouTube link above and click "Generate Blog" to get started
+                </p>
+            </div>
+
+            
+            <div id="loading-section" class="hidden text-center py-12">
+                <div class="loader mx-auto mb-4"></div>
+                <p class="text-gray-600 font-medium">Generating your blog article...</p>
+                <p class="text-sm text-gray-500 mt-2">This may take 30-60 seconds</p>
+            </div>
+
+            
+            <div id="blogSection" class="hidden">
+                <div class="border-t border-gray-200 pt-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-900">Generated Blog Article</h2>
+                        <button 
+                            id="copyButton"
+                            class="text-blue-600 hover:text-blue-700 font-medium flex items-center gap-2 transition"
+                        >
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                            </svg>
+                            Copy to Clipboard
+                        </button>
+                    </div>
+                    
+                    <div 
+                        id="BlogContent" 
+                        class="prose prose-lg max-w-none text-gray-700 leading-relaxed bg-gray-50 p-6 rounded-lg border border-gray-200"
+                    ></div>
+                </div>
+            </div>
+
+            
+            <div id="errorSection" class="hidden">
+                <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-lg">
+                    <div class="flex items-start">
+                        <svg class="w-6 h-6 text-red-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                        </svg>
+                        <div>
+                            <h3 class="text-red-800 font-semibold text-lg mb-1">Error</h3>
+                            <p id="errorMessage" class="text-red-700"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        
+        <div class="max-w-4xl mx-auto mt-12 grid md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                <div class="text-blue-600 text-4xl mb-3">⚡</div>
+                <h3 class="font-semibold text-gray-900 mb-2">Lightning Fast</h3>
+                <p class="text-gray-600 text-sm">Generate blog posts in under 60 seconds</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                <div class="text-blue-600 text-4xl mb-3">🤖</div>
+                <h3 class="font-semibold text-gray-900 mb-2">AI-Powered</h3>
+                <p class="text-gray-600 text-sm">Advanced AI creates engaging content</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                <div class="text-blue-600 text-4xl mb-3">🌍</div>
+                <h3 class="font-semibold text-gray-900 mb-2">Multi-Language</h3>
+                <p class="text-gray-600 text-sm">Supports videos in any language</p>
+            </div>
+        </div>
+    </div>
+
+    
+    <footer class="bg-white border-t border-gray-200 mt-16 py-6">
+        <div class="container mx-auto px-6 text-center text-gray-600">
+            <p>Powered by <span class="font-semibold text-blue-600">amanzapp</span> | © 2025 AI Blog Generator</p>
+        </div>
+    </footer>
+
+    
+    <script>
+        const generateButton = document.getElementById('generateBlogButton');
+        const youtubeInput = document.getElementById('Youtubelink');
+        const loadingSection = document.getElementById('loading-section');
+        const blogSection = document.getElementById('blogSection');
+        const blogContent = document.getElementById('BlogContent');
+        const errorSection = document.getElementById('errorSection');
+        const errorMessage = document.getElementById('errorMessage');
+        const copyButton = document.getElementById('copyButton');
+
+        generateButton.addEventListener('click', async () => {
+            const youtubeLink = youtubeInput.value.trim();
+
+            
+            blogSection.classList.add('hidden');
+            errorSection.classList.add('hidden');
+            blogContent.innerHTML = '';
+
+            
+            if (!youtubeLink) {
+                showError('Please enter a YouTube URL');
+                return;
+            }
+
+            
+            loadingSection.classList.remove('hidden');
+            generateButton.disabled = true;
+            generateButton.textContent = 'Generating...';
+
+            try {
+                const response = await fetch('/generate-blog/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ youtube_link: youtubeLink })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.blog) {
+                    
+                    blogContent.innerHTML = data.blog;
+                    blogSection.classList.remove('hidden');
+                } else {
+                    
+                    showError(data.error || 'Failed to generate blog. Please try again.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showError('Network error. Please check your connection and try again.');
+            } finally {
+               
+                loadingSection.classList.add('hidden');
+                generateButton.disabled = false;
+                generateButton.textContent = 'Generate Blog';
+            }
+        });
+
+        
+        copyButton.addEventListener('click', () => {
+            const text = blogContent.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                copyButton.innerHTML = `
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    Copied!
+                `;
+                setTimeout(() => {
+                    copyButton.innerHTML = `
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                        Copy to Clipboard
+                    `;
+                }, 2000);
+            });
+        });
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorSection.classList.remove('hidden');
+        }
+
+       
+        youtubeInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                generateButton.click();
+            }
+        });
+    </script>
+</body>
+</html>
